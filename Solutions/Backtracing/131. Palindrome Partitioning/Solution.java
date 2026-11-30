@@ -1,34 +1,33 @@
 class Solution {
     public List<List<String>> partition(String s) {
-        int n = s.length();
-        List<List<String>> res = new ArrayList<>();
-        dfs(s, 0, new ArrayList<>(), res);
-        return res;
+        List<List<String>> ans = new ArrayList<>();
+        List<String> path = new ArrayList<>();
+        dfs(0, ans, path, s);
+        return ans;
     }
 
-    private void dfs(String s, int cur, List<String> curAns, List<List<String>> res) {
-        if (cur == s.length()) {
-            res.add(new ArrayList<>(curAns));
+    private void dfs(int i, List<List<String>> ans, List<String> path, String s) {
+        if (i == s.length()) {
+            ans.add(new ArrayList(path));
             return;
         }
 
-        for (int i = cur; i < s.length(); i++) {
-            if (isPalindrome(s, cur, i)) {
-                curAns.add(s.substring(cur, i + 1));
-                dfs(s, i + 1, curAns, res);
-                curAns.remove(curAns.size() - 1);
+        for (int j = i; j < s.length(); j++) {
+            if (isPalindrome(s, i, j)) {
+                path.add(s.substring(i, j + 1));
+                dfs(j + 1, ans, path, s);
+                path.removeLast();
             }
         }
+
     }
 
-    private boolean isPalindrome(String s, int start, int end) {
-        while (start <= end) {
-            if (s.charAt(start) != s.charAt(end)) {
+    private boolean isPalindrome(String s, int l, int r) {
+        while (l < r) {
+            if (s.charAt(l++) != s.charAt(r--)) {
                 return false;
             }
-            start++;
-            end--;
         }
         return true;
     }
-}                                                               
+}
